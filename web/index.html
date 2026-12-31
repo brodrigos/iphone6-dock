@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dock">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#04060f">
+<title>Dock</title>
+<link rel="stylesheet" href="/css/dock.css">
+</head>
+<body data-theme="neon">
+<div id="app">
+  <header class="top">
+    <div class="clock-wrap">
+      <div class="clock"><span id="clock-hm">--:--</span><span id="clock-sec">--</span></div>
+      <div class="date" id="date">Carregando…</div>
+    </div>
+
+    <div class="weather">
+      <span class="w-emoji" id="w-emoji">☁️</span>
+      <span class="w-temp" id="w-temp">--°</span>
+      <span class="w-info">
+        <span class="w-desc" id="w-desc">Clima</span>
+        <span class="w-city" id="w-city">Configure no PC</span>
+      </span>
+    </div>
+
+    <div class="top-right">
+      <span class="conn" id="conn"><span class="dot"></span><span id="conn-label">…</span></span>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Trocar tema">◐</button>
+    </div>
+  </header>
+
+  <main class="panels">
+    <section class="card card-cpu">
+      <div class="card-head"><span class="label">CPU</span><span class="sub" id="cpu-sub">—</span></div>
+      <div class="big-row"><span class="big" id="cpu-val">--</span><span class="unit">%</span></div>
+      <svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline id="cpu-spark" points=""></polyline></svg>
+      <div class="cores" id="cores"></div>
+    </section>
+
+    <section class="card card-gpu">
+      <div class="card-head"><span class="label">GPU</span><span class="sub" id="gpu-name">—</span></div>
+      <div class="big-row"><span class="big" id="gpu-val">--</span><span class="unit">%</span></div>
+      <svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline id="gpu-spark" points=""></polyline></svg>
+      <div class="bar-row">
+        <div class="bar"><i id="gpu-bar"></i></div>
+        <span class="bar-text" id="gpu-sub">VRAM —</span>
+      </div>
+    </section>
+
+    <section class="card card-mem">
+      <div class="card-head"><span class="label">MEMÓRIA</span><span class="sub" id="mem-sub">—</span></div>
+      <div class="big-row"><span class="big" id="mem-val">--</span><span class="unit">%</span></div>
+      <svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline id="mem-spark" points=""></polyline></svg>
+      <div class="bar-row">
+        <div class="bar"><i id="swap-bar"></i></div>
+        <span class="bar-text" id="swap-sub">Swap —</span>
+      </div>
+    </section>
+
+    <section class="card card-sys">
+      <div class="card-head"><span class="label">SISTEMA</span><span class="sub" id="uptime">—</span></div>
+      <div class="net-row">
+        <div class="net"><span class="arrow down">▼</span><span class="net-val" id="net-down">0</span><span class="net-unit">MB/s</span></div>
+        <div class="net"><span class="arrow up">▲</span><span class="net-val" id="net-up">0</span><span class="net-unit">MB/s</span></div>
+      </div>
+      <svg class="spark spark-net" viewBox="0 0 120 24" preserveAspectRatio="none">
+        <polyline id="net-down-line" points=""></polyline>
+        <polyline id="net-up-line" points=""></polyline>
+      </svg>
+      <div class="disks" id="disks"></div>
+    </section>
+  </main>
+
+  <footer class="ticker">
+    <div class="ticker-label">NOTÍCIAS</div>
+    <div class="ticker-view">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+  </footer>
+</div>
+<script src="/js/dock.js"></script>
+</body>
+</html>
