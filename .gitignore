@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.freebuff/
+HANDOFF.md
+.installed_release
+.update-backup/
+data/
+*.log
