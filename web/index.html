@@ -9,6 +9,36 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#04060f">
 <title>Dock</title>
+<script>
+/* Safari on iOS 12 in landscape starts the page below its 50 px top bar and
+   its layout height can exceed the visible area. Mark the page before first
+   paint and publish the usable height in --dock-h. */
+(function () {
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua);
+  var other = /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  var standalone = window.navigator.standalone === true;
+  var safari = ios && !other && /Safari/.test(ua) && !standalone;
+  function update() {
+    var root = document.documentElement;
+    var cls = [];
+    var usable = window.innerHeight;
+    if (safari && window.innerWidth > window.innerHeight) {
+      var screenH = Math.min(window.screen.width, window.screen.height);
+      usable = Math.min(window.innerHeight, screenH - 50);
+      cls.push('safari-landscape');
+      root.style.setProperty('--dock-h', usable + 'px');
+    } else {
+      root.style.removeProperty('--dock-h');
+    }
+    if (usable <= 310) cls.push('short');
+    if (usable <= 270) cls.push('short2');
+    root.className = cls.join(' ');
+  }
+  window.__dockLayout = update;
+  update();
+})();
+</script>
 <link rel="stylesheet" href="/css/dock.css">
 </head>
 <body data-theme="neon">
