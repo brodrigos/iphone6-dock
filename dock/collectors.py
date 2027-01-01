@@ -325,6 +325,10 @@ class Collector:
         self.history["down"].append(round(down_bps / 1e6, 3))
         self.history["up"].append(round(up_bps / 1e6, 3))
 
+        slots = _ram_slots() or []
+        slot_total = sum(s["size_gb"] for s in slots if s.get("used") and s.get("size_gb"))
+        total_gib = slot_total if slot_total > 0 else ram.total / (1024 ** 3)
+
         return {
             "cpu": {
                 "percent": cpu_total,
@@ -336,10 +340,10 @@ class Collector:
             },
             "ram": {
                 "percent": round(ram.percent, 1),
-                "used_gb": round(ram.used / 1e9, 1),
-                "total_gb": round(ram.total / 1e9, 1),
+                "used_gb": round(ram.used / (1024 ** 3), 1),
+                "total_gb": round(total_gib, 1),
                 "swap_percent": round(swap.percent, 1),
-                "slots": _ram_slots() or [],
+                "slots": slots,
             },
             "gpu": gpu,
             "disks": _disks(),
