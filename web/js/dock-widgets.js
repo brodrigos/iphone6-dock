@@ -312,6 +312,8 @@
     if (!cfg) return;
     var size = parseInt(cfg.news_font_size, 10) || 12;
     document.documentElement.style.setProperty('--news-fs', size + 'px');
+    var scale = parseInt(cfg.card_font_scale, 10) || 100;
+    document.documentElement.style.setProperty('--card-fs', (scale / 100).toFixed(2));
   }
 
   function setLang(code) {

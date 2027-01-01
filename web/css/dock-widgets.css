@@ -47,14 +47,14 @@
 .donut-center.lv2 b, .donut-center.lv2 small { color: #eab308; }
 .donut-center.lv3 b, .donut-center.lv3 small { color: #ef4444; }
 .donut-center b {
-  font-size: 21px;
+  font-size: calc(21px * var(--card-fs, 1));
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .donut-center small {
-  font-size: 8px;
+  font-size: calc(8px * var(--card-fs, 1));
   color: var(--muted);
   margin-top: 1px;
   font-variant-numeric: tabular-nums;
@@ -70,7 +70,7 @@ html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { margin-top: 1p
 .gauge-side { -webkit-flex: 1; flex: 1; min-width: 0; margin-left: 6px; }
 .temp-label {
   display: block;
-  font-size: 8px;
+  font-size: calc(8px * var(--card-fs, 1));
   letter-spacing: 0.6px;
   color: var(--muted);
   white-space: nowrap;
@@ -129,7 +129,7 @@ html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { margin-top: 1p
 .disk { margin-top: 2px; }
 @media (max-width: 600px) {
   .panels .spark-net { display: none; }
-  .panels .disk { margin-top: 1px; font-size: 8px; }
+  .panels .disk { margin-top: 1px; font-size: calc(8px * var(--card-fs, 1)); }
   .panels .disk .bar { margin: 0 3px; }
 }
 .disk .bar i.lv0 { background: #22c55e; }
@@ -145,7 +145,7 @@ html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { margin-top: 1p
   width: 24px;
   margin-right: 4px;
   text-align: right;
-  font-size: 8px;
+  font-size: calc(8px * var(--card-fs, 1));
   color: var(--muted);
   white-space: nowrap;
   -webkit-flex-shrink: 0;
@@ -201,15 +201,15 @@ html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { margin-top: 1p
 /* Compact short landscape */
 html.short .gauge-row, html.short2 .gauge-row { margin-top: 2px; }
 html.short .donut, html.short2 .donut { width: 56px; height: 56px; }
-html.short .donut-center b, html.short2 .donut-center b { font-size: 16px; }
-html.short .pwr-label, html.short2 .pwr-label { font-size: 8px; }
-html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { font-size: 8px; }
+html.short .donut-center b, html.short2 .donut-center b { font-size: calc(16px * var(--card-fs, 1)); }
+html.short .pwr-label, html.short2 .pwr-label { font-size: calc(8px * var(--card-fs, 1)); }
+html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { font-size: calc(8px * var(--card-fs, 1)); }
 html.short .ram-slots, html.short2 .ram-slots { height: 34px; margin-left: 4px; }
 html.short .ram-slot, html.short2 .ram-slot { width: 10px; height: 28px; margin: 0 2px; }
 html.short .temp-bar, html.short2 .temp-bar { height: 6px; margin-top: 3px; }
 html.short .disk, html.short2 .disk { margin-top: 2px; }
 html.short2 .disk { margin-top: 1px; }
-html.short .disk-size, html.short2 .disk-size { width: 21px; font-size: 7px; margin-right: 3px; }
+html.short .disk-size, html.short2 .disk-size { width: 21px; font-size: calc(7px * var(--card-fs, 1)); margin-right: 3px; }
 html.short .news-item { font-size: var(--news-fs, 11px); }
 html.short .news-src { font-size: calc(var(--news-fs, 11px) - 2px); }
 html.short2 .news-item { font-size: var(--news-fs, 10px); }
