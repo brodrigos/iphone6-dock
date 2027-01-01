@@ -7,7 +7,7 @@ from unittest import mock
 
 from dock import config as config_mod
 from dock import news, updater, weather
-from dock.collectors import Collector, _parse_dmidecode_memory
+from dock.collectors import Collector, _parse_dmidecode_memory, rapl_watts
 
 
 class ConfigTests(unittest.TestCase):
@@ -132,12 +132,22 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(slots[2]["size_gb"], 8)
         self.assertEqual(slots[1]["label"], "DIMM 1")
 
+    def test_rapl_watts(self):
+        # 10 J in 2 s = 5 W
+        self.assertEqual(rapl_watts(1_000_000, 10.0, 11_000_000, 12.0, 100_000_000), 5.0)
+        # Counter wrap adds the max range.
+        self.assertEqual(rapl_watts(99_000_000, 10.0, 1_000_000, 11.0, 100_000_000), 2.0)
+        self.assertIsNone(rapl_watts(1, 10.0, 2, 10.0, 100))
+        self.assertIsNone(rapl_watts(None, 10.0, 2, 11.0, 100))
+        self.assertIsNone(rapl_watts(5, 10.0, 2, 11.0, None))
+
     def test_sample_shape(self):
         c = Collector()
         data = c.sample()
         for key in ("cpu", "ram", "disks", "net", "uptime", "processes"):
             self.assertIn(key, data)
         self.assertIn("percent", data["cpu"])
+        self.assertIn("power", data["cpu"])
         self.assertGreater(len(data["cpu"]["per_core"]), 0)
         self.assertEqual(len(c.history["cpu"]), 1)
         self.assertIsInstance(data["ram"]["slots"], list)
