@@ -6,9 +6,9 @@ O **PC faz todo o processamento**. O iPhone só abre a página e desenha a tela.
 
 ## Recursos
 
-- Monitoramento ao vivo: uso de CPU por núcleo, temperatura, frequência; GPU NVIDIA (uso, VRAM, temperatura, potência); memória e swap; discos; rede; tempo ligado.
+- Monitoramento ao vivo: CPU com donut de uso, barra colorida de temperatura e uso por núcleo; GPU NVIDIA com donut de uso, VRAM, temperatura e potência; memória com donut de usada/total e desenho dos slots de RAM da placa-mãe; discos locais, mapeamentos de rede e pen drives USB (entram sozinhos ao conectar) com tamanho total e barra por uso (verde até 25%, verde claro até 50%, amarelo até 75%, vermelho acima); rede; tempo ligado.
 - Relógio e data sincronizados com o PC (o relógio anda no iPhone).
-- Clima por Open-Meteo (sem chave de API), cidade configurada pelo PC.
+- Clima por Open-Meteo (sem chave de API), cidade configurada pelo PC, com previsão do dia seguinte (mín/máx).
 - Notícias do Google News RSS: modo **Local** (manchetes da região) ou **Internacional** (mundo), com escolha de região e busca personalizada opcional.
 - 4 temas prontos (Neon, Minimal, Âmbar, Ocean) + tema personalizado com suas cores. O botão ◐ no iPhone troca o tema na hora.
 - Idioma do app: Português, English ou Italiano (dock, data, clima e página de configuração).
@@ -50,7 +50,7 @@ Abra `http://127.0.0.1:8787/config` no navegador do PC:
 - **Idioma**: Português, English ou Italiano. Muda os textos do dock e desta página.
 - **Cidade do clima**: busque a cidade e clique no resultado. Escolha Celsius ou Fahrenheit. Padrão: Brookfield, Connecticut (EUA).
 - **Notícias**: escolha Local ou Internacional, a região (Brasil, Portugal, EUA, etc.) e, se quiser, uma busca (ex.: "inteligência artificial").
-- **Visual**: escolha o tema, ajuste as cores do tema personalizado e a velocidade do banner.
+- **Visual**: escolha o tema, ajuste as cores do tema personalizado, a velocidade do banner e o tamanho da fonte das notícias.
 
 Ao salvar, o iPhone recebe a mudança na hora. A configuração fica em `~/.config/iphone6-dock/config.json`.
 
