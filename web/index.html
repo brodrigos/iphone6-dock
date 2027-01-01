@@ -84,7 +84,7 @@
             <circle class="donut-bg" cx="21" cy="21" r="15.9155"></circle>
             <circle class="donut-fg" id="cpu-ring" cx="21" cy="21" r="15.9155" transform="rotate(-90 21 21)"></circle>
           </svg>
-          <span class="donut-center"><b id="cpu-val">--</b><small>%</small></span>
+          <span class="donut-center" id="cpu-center"><b id="cpu-val">--</b><small>%</small></span>
         </div>
         <div class="gauge-side">
           <span class="temp-label" id="cpu-temp-label">TEMP —</span>
@@ -102,7 +102,7 @@
             <circle class="donut-bg" cx="21" cy="21" r="15.9155"></circle>
             <circle class="donut-fg" id="gpu-ring" cx="21" cy="21" r="15.9155" transform="rotate(-90 21 21)"></circle>
           </svg>
-          <span class="donut-center"><b id="gpu-val">--</b><small>%</small></span>
+          <span class="donut-center" id="gpu-center"><b id="gpu-val">--</b><small>%</small></span>
         </div>
       </div>
       <div class="bar-row">
@@ -119,7 +119,7 @@
             <circle class="donut-bg" cx="21" cy="21" r="15.9155"></circle>
             <circle class="donut-fg" id="mem-ring" cx="21" cy="21" r="15.9155" transform="rotate(-90 21 21)"></circle>
           </svg>
-          <span class="donut-center"><b id="mem-val">--</b><small id="mem-total"></small></span>
+          <span class="donut-center" id="mem-center"><b id="mem-val">--</b><small id="mem-total"></small></span>
         </div>
         <div class="ram-slots" id="ram-slots"></div>
       </div>
@@ -128,8 +128,8 @@
     <section class="card card-sys">
       <div class="card-head"><span class="label" id="sys-label">SISTEMA</span><span class="sub" id="uptime">—</span></div>
       <div class="net-row">
-        <div class="net"><span class="arrow down">▼</span><span class="net-val" id="net-down">0</span><span class="net-unit">MB/s</span></div>
-        <div class="net"><span class="arrow up">▲</span><span class="net-val" id="net-up">0</span><span class="net-unit">MB/s</span></div>
+        <div class="net"><span class="arrow down">▼</span><span class="net-val" id="net-down">0</span><span class="net-unit" id="net-down-unit">MB/s</span></div>
+        <div class="net"><span class="arrow up">▲</span><span class="net-val" id="net-up">0</span><span class="net-unit" id="net-up-unit">MB/s</span></div>
       </div>
       <svg class="spark spark-net" viewBox="0 0 120 24" preserveAspectRatio="none">
         <polyline id="net-down-line" points=""></polyline>
