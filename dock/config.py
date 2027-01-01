@@ -41,6 +41,7 @@ DEFAULT_CONFIG = {
         "muted": "#7f8fb0",
     },
     "ticker_speed": 55,  # pixels per second
+    "news_font_size": 12,  # news ticker font size in px
     "refresh_weather_minutes": 20,
     "refresh_news_minutes": 20,
 }
@@ -113,6 +114,7 @@ def normalize(raw: dict | None, base: dict | None = None) -> dict:
                 base["custom_theme"][key] = custom[key].lower()
 
     base["ticker_speed"] = _clamp_int(raw.get("ticker_speed", base["ticker_speed"]), 15, 200, base["ticker_speed"])
+    base["news_font_size"] = _clamp_int(raw.get("news_font_size", base["news_font_size"]), 9, 24, base["news_font_size"])
     base["refresh_weather_minutes"] = _clamp_int(
         raw.get("refresh_weather_minutes", base["refresh_weather_minutes"]), 5, 360, base["refresh_weather_minutes"]
     )
