@@ -50,7 +50,7 @@ Abra `http://127.0.0.1:8787/config` no navegador do PC:
 - **Idioma**: Português, English ou Italiano. Muda os textos do dock e desta página.
 - **Cidade do clima**: busque a cidade e clique no resultado. Escolha Celsius ou Fahrenheit. Padrão: Brookfield, Connecticut (EUA).
 - **Notícias**: escolha Local ou Internacional, a região (Brasil, Portugal, EUA, etc.) e, se quiser, uma busca (ex.: "inteligência artificial").
-- **Visual**: escolha o tema, ajuste as cores do tema personalizado, a velocidade do banner e o tamanho da fonte das notícias.
+- **Visual**: escolha o tema, ajuste as cores do tema personalizado, a velocidade do banner, o tamanho da fonte das notícias e o tamanho da fonte dos cards (um só ajuste para todos os cards, de 70% a 110%).
 
 Ao salvar, o iPhone recebe a mudança na hora. A configuração fica em `~/.config/iphone6-dock/config.json`.
 

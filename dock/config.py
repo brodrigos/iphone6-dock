@@ -42,6 +42,7 @@ DEFAULT_CONFIG = {
     },
     "ticker_speed": 55,  # pixels per second
     "news_font_size": 12,  # news ticker font size in px
+    "card_font_scale": 100,  # card font size in percent (100 = normal)
     "refresh_weather_minutes": 20,
     "refresh_news_minutes": 20,
 }
@@ -115,6 +116,7 @@ def normalize(raw: dict | None, base: dict | None = None) -> dict:
 
     base["ticker_speed"] = _clamp_int(raw.get("ticker_speed", base["ticker_speed"]), 15, 200, base["ticker_speed"])
     base["news_font_size"] = _clamp_int(raw.get("news_font_size", base["news_font_size"]), 9, 24, base["news_font_size"])
+    base["card_font_scale"] = _clamp_int(raw.get("card_font_scale", base["card_font_scale"]), 70, 110, base["card_font_scale"])
     base["refresh_weather_minutes"] = _clamp_int(
         raw.get("refresh_weather_minutes", base["refresh_weather_minutes"]), 5, 360, base["refresh_weather_minutes"]
     )
