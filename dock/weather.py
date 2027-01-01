@@ -10,6 +10,37 @@ GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 TIMEOUT = aiohttp.ClientTimeout(total=10)
 
+WMO_IT = {
+    0: "Cielo sereno",
+    1: "Quasi sereno",
+    2: "Parzialmente nuvoloso",
+    3: "Nuvoloso",
+    45: "Nebbia",
+    48: "Nebbia gelata",
+    51: "Pioviggine debole",
+    53: "Pioviggine",
+    55: "Pioviggine intensa",
+    56: "Pioviggine congelante",
+    57: "Pioviggine congelante intensa",
+    61: "Pioggia debole",
+    63: "Pioggia",
+    65: "Pioggia forte",
+    66: "Pioggia congelante",
+    67: "Pioggia congelante forte",
+    71: "Neve debole",
+    73: "Neve",
+    75: "Neve forte",
+    77: "Granelli di neve",
+    80: "Rovesci deboli",
+    81: "Rovesci",
+    82: "Rovesci violenti",
+    85: "Rovesci di neve",
+    86: "Rovesci di neve forti",
+    95: "Temporale",
+    96: "Temporale con grandine",
+    99: "Forte temporale con grandine",
+}
+
 # WMO weather codes -> (pt, en, emoji)
 WMO = {
     0: ("Ceu limpo", "Clear sky", "☀️"),
@@ -44,12 +75,14 @@ WMO = {
 
 
 def describe(code, is_day: bool = True) -> dict:
-    pt, en, emoji = WMO.get(int(code) if code is not None else -1, ("Tempo", "Weather", "🌡️"))
+    key = int(code) if code is not None else -1
+    pt, en, emoji = WMO.get(key, ("Tempo", "Weather", "🌡️"))
+    it = WMO_IT.get(key, "Tempo")
     if code == 0 and not is_day:
         emoji = "🌙"
     elif code == 1 and not is_day:
         emoji = "🌙"
-    return {"pt": pt, "en": en, "emoji": emoji}
+    return {"pt": pt, "en": en, "it": it, "emoji": emoji}
 
 
 async def geocode(session: aiohttp.ClientSession, query: str, language: str = "pt") -> list[dict]:
@@ -109,7 +142,7 @@ async def fetch_weather(session: aiohttp.ClientSession, city: dict, units: str =
                 "date": day,
                 "code": dcode,
                 "emoji": ddesc["emoji"],
-                "desc": ddesc["pt"],
+                "desc": {"pt": ddesc["pt"], "en": ddesc["en"], "it": ddesc["it"]},
                 "max": (daily.get("temperature_2m_max") or [None])[i] if i < len(daily.get("temperature_2m_max") or []) else None,
                 "min": (daily.get("temperature_2m_min") or [None])[i] if i < len(daily.get("temperature_2m_min") or []) else None,
                 "rain": (daily.get("precipitation_probability_max") or [None])[i]
@@ -130,7 +163,7 @@ async def fetch_weather(session: aiohttp.ClientSession, city: dict, units: str =
         "code": code,
         "is_day": is_day,
         "emoji": desc["emoji"],
-        "desc": desc["pt"],
+        "desc": {"pt": desc["pt"], "en": desc["en"], "it": desc["it"]},
         "days": days,
         "updated_at": int(time.time()),
     }

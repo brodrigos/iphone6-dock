@@ -11,6 +11,7 @@ O **PC faz todo o processamento**. O iPhone só abre a página e desenha a tela.
 - Clima por Open-Meteo (sem chave de API), cidade configurada pelo PC.
 - Notícias do Google News RSS: modo **Local** (manchetes da região) ou **Internacional** (mundo), com escolha de região e busca personalizada opcional.
 - 4 temas prontos (Neon, Minimal, Âmbar, Ocean) + tema personalizado com suas cores. O botão ◐ no iPhone troca o tema na hora.
+- Idioma do app: Português, English ou Italiano (dock, data, clima e página de configuração).
 - Layout para iPhone 6 deitado (667×375), compatível com Safari 12 (iOS 12).
 - Atualização automática a partir das releases do GitHub.
 
@@ -46,7 +47,8 @@ Se a página não abrir, libere a porta 8787 no firewall do PC.
 
 Abra `http://127.0.0.1:8787/config` no navegador do PC:
 
-- **Cidade do clima**: busque a cidade e clique no resultado. Escolha Celsius ou Fahrenheit.
+- **Idioma**: Português, English ou Italiano. Muda os textos do dock e desta página.
+- **Cidade do clima**: busque a cidade e clique no resultado. Escolha Celsius ou Fahrenheit. Padrão: Brookfield, Connecticut (EUA).
 - **Notícias**: escolha Local ou Internacional, a região (Brasil, Portugal, EUA, etc.) e, se quiser, uma busca (ex.: "inteligência artificial").
 - **Visual**: escolha o tema, ajuste as cores do tema personalizado e a velocidade do banner.
 

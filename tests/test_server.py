@@ -35,6 +35,8 @@ class ServerTests(AioHTTPTestCase):
         self.assertIn("ticker-track", body)
         resp = await self.client.get("/config")
         self.assertEqual(resp.status, 200)
+        body = await resp.text()
+        self.assertIn("language", body)
 
     async def test_api_config_and_geocode_validation(self):
         resp = await self.client.get("/api/config")
@@ -43,10 +45,13 @@ class ServerTests(AioHTTPTestCase):
         self.assertIn("regions", data)
         self.assertIn("urls", data)
 
-        resp = await self.client.post("/api/config", json={"theme": "amber", "news": {"mode": "international", "region": "US"}})
+        resp = await self.client.post(
+            "/api/config", json={"theme": "amber", "language": "en", "news": {"mode": "international", "region": "US"}}
+        )
         data = await resp.json()
         self.assertTrue(data["ok"])
         self.assertEqual(data["config"]["theme"], "amber")
+        self.assertEqual(data["config"]["language"], "en")
         self.assertEqual(data["config"]["news"]["region"], "US")
 
         resp = await self.client.get("/api/geocode?q=a")
@@ -63,7 +68,7 @@ class ServerTests(AioHTTPTestCase):
             data = json.loads(msg.data)
             self.assertEqual(data["t"], "state")
             self.assertIn("server_time", data)
-            self.assertIn("config", data)
+            self.assertIn("language", data["config"])
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ class ConfigTests(unittest.TestCase):
     def test_defaults_are_valid(self):
         cfg = config_mod.normalize({})
         self.assertEqual(cfg["theme"], "neon")
+        self.assertEqual(cfg["language"], "pt")
         self.assertEqual(cfg["news"]["mode"], "local")
         self.assertIn("latitude", cfg["city"])
 
@@ -23,9 +24,18 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(new["theme"], "amber")
         self.assertEqual(new["city"], base["city"])
 
+    def test_language(self):
+        self.assertEqual(config_mod.normalize({})["language"], "pt")
+        self.assertEqual(config_mod.normalize({"language": "en"})["language"], "en")
+        self.assertEqual(config_mod.normalize({"language": "it"})["language"], "it")
+        self.assertEqual(config_mod.normalize({"language": "fr"})["language"], "pt")
+        self.assertEqual(config_mod.normalize({})["city"]["name"], "Brookfield")
+        self.assertEqual(config_mod.normalize({})["news"]["region"], "US")
+
     def test_bad_values_fall_back(self):
         cfg = config_mod.normalize(
             {
+                "language": "klingon",
                 "theme": "nope",
                 "weather_units": "kelvin",
                 "ticker_speed": 9999,
@@ -34,6 +44,7 @@ class ConfigTests(unittest.TestCase):
                 "city": {"latitude": 200, "longitude": 0, "name": "A"},
             }
         )
+        self.assertEqual(cfg["language"], "pt")
         self.assertEqual(cfg["theme"], "neon")
         self.assertEqual(cfg["weather_units"], "metric")
         self.assertEqual(cfg["ticker_speed"], 200)
@@ -48,10 +59,11 @@ class ConfigTests(unittest.TestCase):
     def test_store_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = config_mod.ConfigStore(Path(tmp))
-            store.update({"theme": "ocean", "news": {"region": "US", "mode": "international"}})
+            store.update({"theme": "ocean", "language": "it", "news": {"region": "IT", "mode": "international"}})
             again = config_mod.ConfigStore(Path(tmp)).value
             self.assertEqual(again["theme"], "ocean")
-            self.assertEqual(again["news"]["region"], "US")
+            self.assertEqual(again["language"], "it")
+            self.assertEqual(again["news"]["region"], "IT")
             self.assertEqual(again["news"]["mode"], "international")
 
 
@@ -90,7 +102,9 @@ class WeatherTests(unittest.TestCase):
     def test_describe(self):
         self.assertEqual(weather.describe(0, True)["emoji"], "☀️")
         self.assertEqual(weather.describe(0, False)["emoji"], "🌙")
-        self.assertIn("Chuva", weather.describe(63, True)["pt"])
+        self.assertEqual(weather.describe(63, True)["pt"], "Chuva")
+        self.assertEqual(weather.describe(63, True)["en"], "Rain")
+        self.assertEqual(weather.describe(63, True)["it"], "Pioggia")
         self.assertEqual(weather.describe(999, True)["emoji"], "🌡️")
 
 
