@@ -112,6 +112,8 @@
     $('speed-label').textContent = cfg.ticker_speed;
     $('news-font').value = cfg.news_font_size || 12;
     $('news-font-label').textContent = cfg.news_font_size || 12;
+    $('card-font').value = cfg.card_font_scale || 100;
+    $('card-font-label').textContent = cfg.card_font_scale || 100;
     var c = cfg.custom_theme;
     $('c-bg').value = c.bg;
     $('c-panel').value = c.panel;
@@ -232,6 +234,7 @@
     cfg.theme = state.selectedTheme;
     cfg.ticker_speed = parseInt($('ticker-speed').value, 10);
     cfg.news_font_size = parseInt($('news-font').value, 10);
+    cfg.card_font_scale = parseInt($('card-font').value, 10);
     cfg.custom_theme = {
       bg: $('c-bg').value,
       panel: $('c-panel').value,
@@ -261,6 +264,7 @@
   $('city-search').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); searchCity(); } });
   $('ticker-speed').addEventListener('input', function () { $('speed-label').textContent = this.value; });
   $('news-font').addEventListener('input', function () { $('news-font-label').textContent = this.value; });
+  $('card-font').addEventListener('input', function () { $('card-font-label').textContent = this.value; });
   $('save-btn').addEventListener('click', save);
   $('language').addEventListener('change', function () {
     applyLanguage(this.value);

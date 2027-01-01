@@ -144,6 +144,7 @@ class DockServer:
             "custom_theme": cfg["custom_theme"],
             "ticker_speed": cfg["ticker_speed"],
             "news_font_size": cfg.get("news_font_size", 12),
+            "card_font_scale": cfg.get("card_font_scale", 100),
             "language": cfg["language"],
         }
 
