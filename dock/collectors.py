@@ -2,17 +2,34 @@
 
 from __future__ import annotations
 
+import glob
+import os
 import subprocess
 import time
 from collections import deque
+from pathlib import Path
 
 import psutil
 
 HISTORY_LEN = 60
+DMI_DUMP = Path("/var/lib/iphone6-dock/dmi.bin")
 
 _NVIDIA_QUERY = (
     "name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw,power.limit"
 )
+
+_DISK_FSTYPES = {
+    "ext2", "ext3", "ext4", "btrfs", "xfs", "vfat", "exfat", "ntfs", "ntfs3",
+    "fuseblk", "cifs", "smb3", "nfs", "nfs4", "f2fs", "udf", "iso9660",
+}
+_NET_FSTYPES = {"cifs", "smb3", "nfs", "nfs4"}
+_SKIP_MOUNTS = (
+    "/boot", "/snap", "/var/lib/docker", "/var/lib/containers", "/tmp",
+    "/run/user", "/dev", "/proc", "/sys",
+)
+_DISK_ORDER = {"usb": 0, "disk": 1, "net": 2}
+
+_ram_cache: dict = {"mtime": None, "slots": None}
 
 
 def _cpu_temp() -> float | None:
@@ -74,47 +91,179 @@ def _gpu_info(name_cache: dict) -> dict | None:
     }
 
 
-def _disks() -> list[dict]:
-    result = []
-    seen = set()
+def _parse_dmidecode_memory(text: str) -> list[dict]:
+    """Parse `dmidecode -t memory` text into one entry per RAM slot."""
+    blocks = []
+    cur = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("Handle "):
+            if cur:
+                blocks.append(cur)
+            cur = None
+            continue
+        if line == "Memory Device":
+            if cur:
+                blocks.append(cur)
+            cur = {}
+            continue
+        if cur is not None and ":" in line:
+            key, val = line.split(":", 1)
+            cur[key.strip()] = val.strip()
+    if cur:
+        blocks.append(cur)
+
+    slots = []
+    for block in blocks:
+        size = block.get("Size", "")
+        used = bool(size) and "No Module" not in size and "Unknown" not in size
+        size_gb = None
+        if used:
+            parts = size.split()
+            try:
+                num = float(parts[0])
+            except (ValueError, IndexError):
+                num = None
+            if num is not None:
+                unit = parts[1].lower() if len(parts) > 1 else "mb"
+                if unit.startswith("kb"):
+                    size_gb = num / 1024 / 1024
+                elif unit.startswith("mb"):
+                    size_gb = num / 1024
+                elif unit.startswith("tb"):
+                    size_gb = num * 1024
+                else:
+                    size_gb = num
+                size_gb = round(size_gb, 1) if size_gb < 10 else round(size_gb)
+        slots.append(
+            {
+                "label": block.get("Locator", ""),
+                "type": block.get("Type", ""),
+                "speed": block.get("Speed", ""),
+                "used": used,
+                "size_gb": size_gb,
+            }
+        )
+    return slots
+
+
+def _ram_slots() -> list[dict] | None:
+    """RAM slot map from a world-readable SMBIOS dump written at boot."""
     try:
-        parts = psutil.disk_partitions(all=False)
+        mtime = DMI_DUMP.stat().st_mtime
+    except OSError:
+        return None
+    if _ram_cache["mtime"] == mtime and _ram_cache["slots"] is not None:
+        return _ram_cache["slots"]
+    try:
+        out = subprocess.run(
+            ["dmidecode", "--from-dump", str(DMI_DUMP), "-t", "memory"],
+            capture_output=True,
+            text=True,
+            timeout=2,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    text = out.stdout or ""
+    if out.returncode != 0 or "Memory Device" not in text:
+        return None
+    slots = _parse_dmidecode_memory(text)
+    if not slots:
+        return None
+    _ram_cache["mtime"] = mtime
+    _ram_cache["slots"] = slots
+    return slots
+
+
+def _is_usb_device(device: str) -> bool:
+    name = os.path.basename(device or "")
+    if not name:
+        return False
+    base = name.rstrip("0123456789")
+    if base.endswith("p"):
+        base = base.rstrip("p")
+    for cand in (base, name):
+        path = f"/sys/block/{cand}"
+        if not os.path.isdir(path):
+            continue
+        try:
+            with open(path + "/removable", encoding="utf-8") as fh:
+                if fh.read().strip() == "1":
+                    return True
+        except OSError:
+            pass
+        try:
+            with open(path + "/device/transport", encoding="utf-8") as fh:
+                if fh.read().strip() == "usb":
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+def _disk_label(device: str) -> str | None:
+    try:
+        for link in glob.glob("/dev/disk/by-label/*"):
+            if os.path.realpath(link) == os.path.realpath(device):
+                return os.path.basename(link)
+    except OSError:
+        pass
+    return None
+
+
+def _disks() -> list[dict]:
+    """Local disks, USB drives (auto when mounted) and network shares."""
+    try:
+        parts = psutil.disk_partitions(all=True)
     except OSError:
         parts = []
-    wanted = ("/", "/dados", "/games", "/home")
+    result = []
+    seen = set()
     for part in parts:
         mp = part.mountpoint
-        if mp not in wanted or mp in seen:
+        if mp in seen:
             continue
-        if part.fstype in ("tmpfs", "devtmpfs", "squashfs", "overlay", "vfat"):
+        fstype = (part.fstype or "").lower()
+        if fstype not in _DISK_FSTYPES:
             continue
+        if mp.startswith(_SKIP_MOUNTS):
+            continue
+        device = part.device or ""
+        if fstype not in _NET_FSTYPES and device and not device.startswith("/dev/"):
+            continue
+        if fstype in _NET_FSTYPES:
+            kind = "net"
+        elif mp.startswith(("/run/media", "/media")) or _is_usb_device(device):
+            kind = "usb"
+        else:
+            kind = "disk"
         try:
             usage = psutil.disk_usage(mp)
         except OSError:
             continue
+        if usage.total <= 0:
+            continue
         seen.add(mp)
+        if kind == "net":
+            name = os.path.basename(mp) or os.path.basename(device.rstrip("/"))
+        elif kind == "usb":
+            name = _disk_label(device) or os.path.basename(mp)
+        else:
+            name = "ROOT" if mp == "/" else os.path.basename(mp).upper()
         result.append(
             {
+                "name": name,
                 "mount": mp,
+                "kind": kind,
+                "source": device,
                 "total_gb": round(usage.total / 1e9, 1),
                 "used_gb": round(usage.used / 1e9, 1),
                 "percent": round(usage.percent, 1),
             }
         )
-    if not result:
-        try:
-            usage = psutil.disk_usage("/")
-            result.append(
-                {
-                    "mount": "/",
-                    "total_gb": round(usage.total / 1e9, 1),
-                    "used_gb": round(usage.used / 1e9, 1),
-                    "percent": round(usage.percent, 1),
-                }
-            )
-        except OSError:
-            pass
-    return result[:4]
+    result.sort(key=lambda d: (_DISK_ORDER.get(d["kind"], 9), d["mount"]))
+    return result[:14]
 
 
 class Collector:
@@ -190,6 +339,7 @@ class Collector:
                 "used_gb": round(ram.used / 1e9, 1),
                 "total_gb": round(ram.total / 1e9, 1),
                 "swap_percent": round(swap.percent, 1),
+                "slots": _ram_slots() or [],
             },
             "gpu": gpu,
             "disks": _disks(),
