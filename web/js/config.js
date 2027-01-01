@@ -2,15 +2,20 @@
   'use strict';
 
   var I18N = window.CONFIG_I18N || {};
-  var THEMES = ['neon', 'minimal', 'amber', 'ocean', 'custom'];
+  var THEMES = ['neon', 'minimal', 'amber', 'ocean', 'matrix', 'sunset', 'nord', 'sakura', 'crimson', 'custom'];
   var THEME_STYLE = {
     neon: ['#04060f', '#0d142c', '#38f2ff'],
     minimal: ['#eef2f8', '#ffffff', '#2563eb'],
     amber: ['#0a0602', '#221608', '#ffb000'],
     ocean: ['#03131e', '#06344a', '#34d399'],
+    matrix: ['#020a04', '#0a2612', '#00ff66'],
+    sunset: ['#140618', '#3a1240', '#ff8a4c'],
+    nord: ['#1b222c', '#2e3440', '#88c0d0'],
+    sakura: ['#fff3f7', '#ffffff', '#db2777'],
+    crimson: ['#0f0306', '#2a0a12', '#ef4444'],
     custom: ['#05060d', '#0d1222', '#38f2ff']
   };
-  var THEME_KEYS = { neon: 'Neon', minimal: 'Minimal', amber: 'Amber', ocean: 'Ocean', custom: 'Custom' };
+  var THEME_KEYS = { neon: 'Neon', minimal: 'Minimal', amber: 'Amber', ocean: 'Ocean', matrix: 'Matrix', sunset: 'Sunset', nord: 'Nord', sakura: 'Sakura', crimson: 'Crimson', custom: 'Custom' };
   var REGION_LABELS = {
     pt: { BR: 'Brasil', PT: 'Portugal', US: 'Estados Unidos', GB: 'Reino Unido', CA: 'Canadá', AU: 'Austrália', IN: 'Índia', IE: 'Irlanda', ES: 'Espanha', AR: 'Argentina', MX: 'México', CL: 'Chile', CO: 'Colômbia', FR: 'França', DE: 'Alemanha', IT: 'Itália', JP: 'Japão' },
     en: { BR: 'Brazil', PT: 'Portugal', US: 'United States', GB: 'United Kingdom', CA: 'Canada', AU: 'Australia', IN: 'India', IE: 'Ireland', ES: 'Spain', AR: 'Argentina', MX: 'Mexico', CL: 'Chile', CO: 'Colombia', FR: 'France', DE: 'Germany', IT: 'Italy', JP: 'Japan' },
