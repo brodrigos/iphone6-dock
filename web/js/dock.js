@@ -396,6 +396,17 @@
     }
   });
 
+  // Re-evaluate the Safari landscape offset on rotation / resize.
+  window.addEventListener('resize', function () {
+    if (window.__dockLayout) window.__dockLayout();
+  });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(function () {
+      if (window.__dockLayout) window.__dockLayout();
+      tickClock();
+    }, 150);
+  });
+
   tickClock();
   connect();
 })();
