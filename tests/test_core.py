@@ -7,7 +7,7 @@ from unittest import mock
 
 from dock import config as config_mod
 from dock import news, updater, weather
-from dock.collectors import Collector
+from dock.collectors import Collector, _parse_dmidecode_memory
 
 
 class ConfigTests(unittest.TestCase):
@@ -55,6 +55,12 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(cfg["custom_theme"]["bg"], "#112233")
         # Invalid coordinates are ignored; the default coordinates stay.
         self.assertEqual(cfg["city"]["latitude"], config_mod.DEFAULT_CONFIG["city"]["latitude"])
+
+    def test_news_font_size(self):
+        self.assertEqual(config_mod.normalize({})["news_font_size"], 12)
+        self.assertEqual(config_mod.normalize({"news_font_size": 18})["news_font_size"], 18)
+        self.assertEqual(config_mod.normalize({"news_font_size": 2})["news_font_size"], 9)
+        self.assertEqual(config_mod.normalize({"news_font_size": 99})["news_font_size"], 24)
 
     def test_store_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -109,6 +115,23 @@ class WeatherTests(unittest.TestCase):
 
 
 class CollectorTests(unittest.TestCase):
+    SAMPLE = (
+        "Handle 0x000A, DMI type 16, 23 bytes\nPhysical Memory Array\n\tError Correction Type: None\n\n"
+        "Handle 0x000B, DMI type 17, 84 bytes\nMemory Device\n\tSize: No Module Installed\n\tLocator: DIMM 0\n\tType: Unknown\n\n"
+        "Handle 0x000C, DMI type 17, 84 bytes\nMemory Device\n\tSize: 16 GiB\n\tLocator: DIMM 1\n\tType: DDR4\n\n"
+        "Handle 0x000D, DMI type 17, 84 bytes\nMemory Device\n\tSize: 8 GiB\n\tLocator: DIMM 2\n\tType: DDR4\n\n"
+    )
+
+    def test_parse_ram_slots(self):
+        slots = _parse_dmidecode_memory(self.SAMPLE)
+        self.assertEqual(len(slots), 3)
+        self.assertFalse(slots[0]["used"])
+        self.assertIsNone(slots[0]["size_gb"])
+        self.assertTrue(slots[1]["used"])
+        self.assertEqual(slots[1]["size_gb"], 16)
+        self.assertEqual(slots[2]["size_gb"], 8)
+        self.assertEqual(slots[1]["label"], "DIMM 1")
+
     def test_sample_shape(self):
         c = Collector()
         data = c.sample()
@@ -117,6 +140,10 @@ class CollectorTests(unittest.TestCase):
         self.assertIn("percent", data["cpu"])
         self.assertGreater(len(data["cpu"]["per_core"]), 0)
         self.assertEqual(len(c.history["cpu"]), 1)
+        self.assertIsInstance(data["ram"]["slots"], list)
+        for disk in data["disks"]:
+            for key in ("name", "mount", "kind", "total_gb", "used_gb", "percent"):
+                self.assertIn(key, disk)
 
 
 class UpdaterTests(unittest.TestCase):
