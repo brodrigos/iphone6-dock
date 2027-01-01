@@ -1,0 +1,114 @@
+/* Responsive layout for small screens and iOS Safari (kept apart from the base theme/layout). */
+
+/* --------------------------------------------------------- portrait */
+/* iPhone 6 portrait: 375 px wide. The top bar wraps in two lines and the
+   four cards fill the space in a 2x2 grid. */
+@media (max-width: 600px) {
+  .top {
+    height: auto;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    padding: 0 2px 4px 2px;
+  }
+  .clock-wrap { -webkit-flex: 1 1 auto; flex: 1 1 auto; }
+  #clock-hm { font-size: 44px; }
+  #clock-sec { font-size: 17px; }
+  .date { font-size: 10px; letter-spacing: 1.1px; }
+  .weather {
+    -webkit-order: 9;
+    order: 9;
+    -webkit-flex: 1 1 100%;
+    flex: 1 1 100%;
+    margin: 6px 0 0 0;
+    padding: 5px 10px;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+  .w-emoji { font-size: 24px; margin-right: 6px; }
+  .w-temp { font-size: 24px; margin-right: 8px; }
+  .w-info { max-width: none; }
+  .w-desc { font-size: 11px; }
+  .w-city { font-size: 10px; }
+  .panels {
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-content: stretch;
+    align-content: stretch;
+    overflow: hidden;
+  }
+  .panels .card {
+    -webkit-flex: 1 1 calc(50% - 3.5px);
+    flex: 1 1 calc(50% - 3.5px);
+    height: calc(50% - 3.5px);
+    min-height: 0;
+    margin-right: 7px;
+    margin-bottom: 0;
+  }
+  .panels .card:nth-child(2n) { margin-right: 0; }
+  .panels .card:nth-child(1), .panels .card:nth-child(2) { margin-bottom: 7px; }
+  .big { font-size: 32px; }
+  .spark { height: 34px; }
+  .spark-net { height: 24px; }
+  .cores { height: 30px; }
+  .ticker { height: 32px; }
+}
+
+/* Safari on iOS in landscape: the page starts below the 50 px address bar and
+   innerHeight can be taller than the visible area. Limit the app to the
+   usable height (set by JS in --dock-h) so the ticker stays on screen. */
+html.safari-landscape #app {
+  height: var(--dock-h, 325px);
+  bottom: auto;
+}
+
+/* Short landscape (usable height <= 310 px): compact cards. */
+html.short #app { padding: 6px 8px 0 8px; }
+html.short .top { height: 50px; padding: 0 2px 4px 2px; }
+html.short #clock-hm { font-size: 40px; }
+html.short #clock-sec { font-size: 16px; }
+html.short .date { font-size: 10px; }
+html.short .weather { padding: 4px 10px; border-radius: 12px; }
+html.short .w-emoji { font-size: 22px; margin-right: 6px; }
+html.short .w-temp { font-size: 22px; margin-right: 8px; }
+html.short .w-desc { font-size: 10px; }
+html.short .w-city { font-size: 9px; }
+html.short .w-info { max-width: 108px; }
+html.short .icon-btn { width: 30px; height: 30px; font-size: 16px; }
+html.short .conn { margin-right: 6px; }
+html.short .panels { padding-bottom: 5px; }
+html.short .card { padding: 5px 8px; border-radius: 11px; margin-right: 5px; }
+html.short .card-head { height: 11px; }
+html.short .label,
+html.short .sub { font-size: 8px; }
+html.short .big-row { margin-top: 2px; }
+html.short .big { font-size: 27px; }
+html.short .unit { font-size: 12px; }
+html.short .spark { height: 26px; margin-top: 2px; }
+html.short .spark-net { height: 20px; }
+html.short .cores { height: 24px; margin-top: 4px; }
+html.short .bar-row { margin-top: 4px; }
+html.short .bar-text { font-size: 8px; margin-top: 2px; }
+html.short .net-row { margin-top: 3px; }
+html.short .net-val { font-size: 15px; }
+html.short .disks { margin-top: 2px; }
+html.short .disk { margin-top: 2px; font-size: 8px; }
+html.short .ticker { height: 28px; margin: 0 -8px; }
+html.short .ticker-label { padding: 0 8px 0 10px; font-size: 8px; }
+html.short .news-item { font-size: 11px; }
+html.short .news-src { font-size: 9px; }
+
+/* Very short landscape (usable height <= 270 px). */
+html.short2 .top { height: 44px; }
+html.short2 #clock-hm { font-size: 34px; }
+html.short2 #clock-sec { font-size: 14px; }
+html.short2 .weather { padding: 3px 8px; }
+html.short2 .w-emoji { font-size: 19px; }
+html.short2 .w-temp { font-size: 19px; }
+html.short2 .big { font-size: 24px; }
+html.short2 .spark { height: 22px; }
+html.short2 .spark-net { height: 18px; }
+html.short2 .cores { height: 20px; }
+html.short2 .card { padding: 4px 7px; }
+html.short2 .net-val { font-size: 13px; }
+html.short2 .disk { margin-top: 1px; }
+html.short2 .ticker { height: 26px; }
