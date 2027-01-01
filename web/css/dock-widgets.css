@@ -60,6 +60,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* CPU / GPU power text */
+.pwr-label { margin-top: 4px; color: var(--text); }
+.bar-text.pwr-label { margin-top: 2px; }
+html.short .pwr-label, html.short2 .pwr-label { margin-top: 3px; }
+html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { margin-top: 1px; }
+
 /* CPU temperature color bar */
 .gauge-side { -webkit-flex: 1; flex: 1; min-width: 0; margin-left: 6px; }
 .temp-label {
@@ -196,6 +202,8 @@
 html.short .gauge-row, html.short2 .gauge-row { margin-top: 2px; }
 html.short .donut, html.short2 .donut { width: 56px; height: 56px; }
 html.short .donut-center b, html.short2 .donut-center b { font-size: 16px; }
+html.short .pwr-label, html.short2 .pwr-label { font-size: 8px; }
+html.short .bar-text.pwr-label, html.short2 .bar-text.pwr-label { font-size: 8px; }
 html.short .ram-slots, html.short2 .ram-slots { height: 34px; margin-left: 4px; }
 html.short .ram-slot, html.short2 .ram-slot { width: 10px; height: 28px; margin: 0 2px; }
 html.short .temp-bar, html.short2 .temp-bar { height: 6px; margin-top: 3px; }
