@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for iPhone6 Dock releases every 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+Unit=iphone6-dock-update.service
+
+[Install]
+WantedBy=timers.target
