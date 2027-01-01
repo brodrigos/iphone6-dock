@@ -1,10 +1,10 @@
 /* Widgets added on top of dock.css / dock-small.css. Safari 12 compatible. */
 
 /* Card widths */
-.card-cpu { -webkit-flex-grow: 1.18; flex-grow: 1.18; }
-.card-gpu { -webkit-flex-grow: 1.0; flex-grow: 1.0; }
-.card-mem { -webkit-flex-grow: 1.28; flex-grow: 1.28; }
-.card-sys { -webkit-flex-grow: 1.54; flex-grow: 1.54; }
+.card-cpu { -webkit-flex-grow: 1.15; flex-grow: 1.15; }
+.card-gpu { -webkit-flex-grow: 0.98; flex-grow: 0.98; }
+.card-mem { -webkit-flex-grow: 1.32; flex-grow: 1.32; }
+.card-sys { -webkit-flex-grow: 1.55; flex-grow: 1.55; }
 
 /* Donut gauge (CPU, GPU, memory) */
 .gauge-row {
@@ -18,7 +18,7 @@
 }
 .gauge-row.center { -webkit-justify-content: center; justify-content: center; }
 
-.donut { position: relative; width: 58px; height: 58px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.donut { position: relative; width: 72px; height: 72px; -webkit-flex-shrink: 0; flex-shrink: 0; }
 .donut svg { display: block; width: 100%; height: 100%; }
 .donut circle { fill: none; stroke-width: 3.8; }
 .donut .donut-bg { stroke: var(--track); }
@@ -42,15 +42,19 @@
   justify-content: center;
   line-height: 1;
 }
+.donut-center.lv0 b, .donut-center.lv0 small { color: #22c55e; }
+.donut-center.lv1 b, .donut-center.lv1 small { color: #86efac; }
+.donut-center.lv2 b, .donut-center.lv2 small { color: #eab308; }
+.donut-center.lv3 b, .donut-center.lv3 small { color: #ef4444; }
 .donut-center b {
-  font-size: 17px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .donut-center small {
-  font-size: 7px;
+  font-size: 8px;
   color: var(--muted);
   margin-top: 1px;
   font-variant-numeric: tabular-nums;
@@ -98,9 +102,9 @@
 }
 .ram-slot {
   position: relative;
-  width: 13px;
+  width: 12px;
   height: 38px;
-  margin: 0 3px;
+  margin: 0 2px;
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid var(--border);
@@ -190,8 +194,8 @@
 
 /* Compact short landscape */
 html.short .gauge-row, html.short2 .gauge-row { margin-top: 2px; }
-html.short .donut, html.short2 .donut { width: 46px; height: 46px; }
-html.short .donut-center b, html.short2 .donut-center b { font-size: 14px; }
+html.short .donut, html.short2 .donut { width: 56px; height: 56px; }
+html.short .donut-center b, html.short2 .donut-center b { font-size: 16px; }
 html.short .ram-slots, html.short2 .ram-slots { height: 34px; margin-left: 4px; }
 html.short .ram-slot, html.short2 .ram-slot { width: 10px; height: 28px; margin: 0 2px; }
 html.short .temp-bar, html.short2 .temp-bar { height: 6px; margin-top: 3px; }
