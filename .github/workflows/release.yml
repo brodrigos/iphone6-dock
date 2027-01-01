@@ -1,0 +1,88 @@
+name: Release (auto-update package)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Syntax check
+        run: python -m compileall -q dock tests
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick release tag
+        id: tag
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            TAG="v$(cat VERSION)-r${GITHUB_RUN_NUMBER}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+
+      - name: Check if release already exists
+        id: exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ steps.tag.outputs.tag }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "Release ${{ steps.tag.outputs.tag }} already exists; skipping."
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build auto-update package
+        if: steps.exists.outputs.found == 'false'
+        run: |
+          mkdir -p dist
+          tar --exclude='__pycache__' --exclude='*.pyc' -czf dist/iphone6-dock.tar.gz dock web deploy scripts requirements.txt VERSION README.md
+          (cd dist && sha256sum iphone6-dock.tar.gz > iphone6-dock.tar.gz.sha256)
+          ls -la dist
+
+      - name: Publish GitHub Release
+        if: steps.exists.outputs.found == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: ${{ steps.tag.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            dist/iphone6-dock.tar.gz
+            dist/iphone6-dock.tar.gz.sha256
+          body: |
+            Pacote de atualização automática do iPhone6 Dock.
+
+            **No PC**, o serviço `iphone6-dock-update.timer` verifica esta release a cada 5 minutos, baixa, instala e reinicia o servidor sozinho.
+
+            **Para atualizar na hora:**
+            ```bash
+            cd /dados/AI/Iphone6-Dock
+            scripts/update.sh
+            ```
+
+            **Criar uma release manualmente:** `scripts/release.sh 0.2.0` (faz commit, cria a tag `v0.2.0` e envia para o GitHub).
+            Commits na branch `main` também geram uma release automática (`v0.1.0-rN`).
