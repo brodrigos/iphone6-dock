@@ -143,6 +143,7 @@ class DockServer:
             "theme": cfg["theme"],
             "custom_theme": cfg["custom_theme"],
             "ticker_speed": cfg["ticker_speed"],
+            "language": cfg["language"],
         }
 
     def _payload(self) -> dict:

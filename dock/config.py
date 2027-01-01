@@ -17,17 +17,18 @@ THEMES = ("neon", "minimal", "amber", "ocean", "custom")
 
 DEFAULT_CONFIG = {
     "city": {
-        "name": "Sao Paulo",
-        "admin1": "Sao Paulo",
-        "country": "Brasil",
-        "country_code": "BR",
-        "latitude": -23.5505,
-        "longitude": -46.6333,
+        "name": "Brookfield",
+        "admin1": "Connecticut",
+        "country": "United States",
+        "country_code": "US",
+        "latitude": 41.4826,
+        "longitude": -73.412,
     },
+    "language": "pt",  # pt | en | it
     "weather_units": "metric",
     "news": {
         "mode": "local",  # local | international
-        "region": "BR",
+        "region": "US",
         "query": "",
     },
     "theme": "neon",
@@ -86,6 +87,9 @@ def normalize(raw: dict | None, base: dict | None = None) -> dict:
 
     if "city" in raw:
         base["city"] = _clean_city(raw["city"], base["city"])
+
+    if raw.get("language") in ("pt", "en", "it"):
+        base["language"] = raw["language"]
 
     if raw.get("weather_units") in ("metric", "imperial"):
         base["weather_units"] = raw["weather_units"]
