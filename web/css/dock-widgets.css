@@ -116,6 +116,12 @@
 }
 
 /* Drives and network shares: color by usage */
+.disk { margin-top: 2px; }
+@media (max-width: 600px) {
+  .panels .spark-net { display: none; }
+  .panels .disk { margin-top: 1px; font-size: 8px; }
+  .panels .disk .bar { margin: 0 3px; }
+}
 .disk .bar i.lv0 { background: #22c55e; }
 .disk .bar i.lv1 { background: #86efac; }
 .disk .bar i.lv2 { background: #eab308; }
