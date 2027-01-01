@@ -58,6 +58,7 @@ jobs:
       - name: Build auto-update package
         if: steps.exists.outputs.found == 'false'
         run: |
+          chmod +x scripts/*.sh
           mkdir -p dist
           tar --exclude='__pycache__' --exclude='*.pyc' -czf dist/iphone6-dock.tar.gz dock web deploy scripts requirements.txt VERSION README.md
           (cd dist && sha256sum iphone6-dock.tar.gz > iphone6-dock.tar.gz.sha256)
