@@ -49,6 +49,48 @@ def _cpu_temp() -> float | None:
     return round(max(values), 1) if values else None
 
 
+def _rapl_source() -> tuple[str, str, str] | None:
+    """Energy (uJ) and max-range files of the first CPU package (Intel RAPL)."""
+    for folder in sorted(glob.glob("/sys/class/powercap/intel-rapl:*")):
+        if ":" in os.path.basename(folder):
+            continue
+        try:
+            with open(os.path.join(folder, "name"), encoding="utf-8") as fh:
+                name = fh.read().strip()
+        except OSError:
+            continue
+        if name.startswith("package"):
+            return (
+                os.path.join(folder, "energy_uj"),
+                os.path.join(folder, "max_energy_range_uj"),
+                folder,
+            )
+    return None
+
+
+def rapl_watts(prev_uj, prev_t, cur_uj, cur_t, max_uj):
+    """Average CPU package power in watts from two RAPL energy readings."""
+    if prev_uj is None or prev_t is None or cur_uj is None or cur_t is None:
+        return None
+    dt = cur_t - prev_t
+    if dt <= 0:
+        return None
+    delta = cur_uj - prev_uj
+    if delta < 0:
+        if not max_uj:
+            return None
+        delta += max_uj
+    return round(delta / 1e6 / dt, 1)
+
+
+def _read_int(path: str) -> int | None:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return int(fh.read().strip())
+    except (OSError, ValueError):
+        return None
+
+
 def _gpu_info(name_cache: dict) -> dict | None:
     try:
         out = subprocess.run(
@@ -280,6 +322,10 @@ class Collector:
         }
         self._last_net = psutil.net_io_counters()
         self._last_net_time = time.monotonic()
+        self._rapl = _rapl_source()
+        self._rapl_max = _read_int(self._rapl[1]) if self._rapl else None
+        self._rapl_energy = _read_int(self._rapl[0]) if self._rapl else None
+        self._rapl_time = time.monotonic()
         self._gpu_cache: dict = {}
         # First call primes psutil counters.
         psutil.cpu_percent(interval=None, percpu=True)
@@ -303,6 +349,12 @@ class Collector:
 
         temp = _cpu_temp()
         gpu = _gpu_info(self._gpu_cache)
+        cpu_power = None
+        cur_energy = _read_int(self._rapl[0]) if self._rapl else None
+        if cur_energy is not None:
+            cpu_power = rapl_watts(self._rapl_energy, self._rapl_time, cur_energy, now, self._rapl_max)
+        self._rapl_energy = cur_energy
+        self._rapl_time = now
 
         net = psutil.net_io_counters()
         dt = max(now - self._last_net_time, 0.001)
@@ -335,6 +387,7 @@ class Collector:
                 "per_core": [round(v, 1) for v in per_cpu],
                 "cores": len(per_cpu),
                 "temp": temp,
+                "power": cpu_power,
                 "freq_mhz": freq_mhz,
                 "load": load,
             },
