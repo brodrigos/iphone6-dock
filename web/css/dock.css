@@ -597,33 +597,3 @@ body[data-theme="ocean"] {
   0% { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
   100% { -webkit-transform: translate3d(-50%, 0, 0); transform: translate3d(-50%, 0, 0); }
 }
-
-/* --------------------------------------------------------- small screens */
-@media (max-width: 600px) {
-  .panels {
-    display: -webkit-flex;
-    display: flex;
-    -webkit-flex-wrap: wrap;
-    flex-wrap: wrap;
-    -webkit-align-content: flex-start;
-    align-content: flex-start;
-    overflow-y: auto;
-  }
-  .card {
-    -webkit-flex: 1 1 45%;
-    flex: 1 1 45%;
-    min-height: 150px;
-    margin-bottom: 7px;
-  }
-  .weather { padding: 5px 9px; }
-  .w-info { max-width: 90px; }
-  #clock-hm { font-size: 42px; }
-}
-
-@media (max-height: 340px) {
-  .top { height: 58px; }
-  #clock-hm { font-size: 44px; }
-  .big { font-size: 30px; }
-  .spark { height: 32px; }
-  .cores { height: 30px; }
-}
