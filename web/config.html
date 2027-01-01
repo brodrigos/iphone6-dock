@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iPhone6 Dock · Configuração</title>
+<title>iPhone6 Dock · Config</title>
 <link rel="stylesheet" href="/css/config.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <header class="hero">
     <div>
       <h1>iPhone6 Dock</h1>
-      <p class="muted">Configuração do servidor no PC. As mudanças vão para o iPhone na hora.</p>
+      <p class="muted" data-i18n="subtitle">Configuração do servidor no PC. As mudanças vão para o iPhone na hora.</p>
     </div>
     <div class="hero-right">
       <span class="pill" id="ver-pill">v…</span>
@@ -20,14 +20,27 @@
   </header>
 
   <section class="card">
-    <h2>Endereços</h2>
-    <div class="url-row"><span class="tag">iPhone</span><code id="url-dock">—</code></div>
-    <div class="url-row"><span class="tag">Config no PC</span><code id="url-config">—</code></div>
-    <p class="hint">No Safari do iPhone, abra o endereço do iPhone, toque em Compartilhar → Adicionar à Tela de Início. O iPhone precisa estar na mesma rede Wi-Fi do PC.</p>
+    <h2 data-i18n="languageTitle">Idioma</h2>
+    <label class="field inline">
+      <span data-i18n="languageLabel">Idioma do app (dock e configuração)</span>
+      <select id="language">
+        <option value="pt">Português</option>
+        <option value="en">English</option>
+        <option value="it">Italiano</option>
+      </select>
+    </label>
+    <p class="hint" data-i18n="languageHint">Muda os textos do dock e desta página. As notícias seguem a região escolhida abaixo.</p>
   </section>
 
   <section class="card">
-    <h2>Cidade do clima</h2>
+    <h2 data-i18n="addressesTitle">Endereços</h2>
+    <div class="url-row"><span class="tag" data-i18n="iphoneTag">iPhone</span><code id="url-dock">—</code></div>
+    <div class="url-row"><span class="tag" data-i18n="configTag">Config no PC</span><code id="url-config">—</code></div>
+    <p class="hint" data-i18n="addressesHint">No Safari do iPhone, abra o endereço do iPhone, toque em Compartilhar → Adicionar à Tela de Início. O iPhone precisa estar na mesma rede Wi-Fi do PC.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="cityTitle">Cidade do clima</h2>
     <div class="current-city">
       <span class="city-emoji">📍</span>
       <div>
@@ -36,59 +49,59 @@
       </div>
     </div>
     <div class="row">
-      <input id="city-search" type="search" placeholder="Digite a cidade, ex.: Curitiba, Lisboa, Tokyo" autocomplete="off">
-      <button id="city-btn" type="button" class="btn">Buscar</button>
+      <input id="city-search" type="search" data-i18n-placeholder="cityPlaceholder" placeholder="Digite a cidade, ex.: Brookfield, Lisboa, Roma" autocomplete="off">
+      <button id="city-btn" type="button" class="btn" data-i18n="searchBtn">Buscar</button>
     </div>
     <div id="city-results" class="results"></div>
     <label class="field inline">
-      <span>Unidade</span>
+      <span data-i18n="unitsLabel">Unidade</span>
       <select id="units">
-        <option value="metric">Celsius (°C, km/h)</option>
-        <option value="imperial">Fahrenheit (°F, mph)</option>
+        <option value="metric" data-i18n="unitsMetric">Celsius (°C, km/h)</option>
+        <option value="imperial" data-i18n="unitsImperial">Fahrenheit (°F, mph)</option>
       </select>
     </label>
     <p class="hint" id="weather-status">—</p>
   </section>
 
   <section class="card">
-    <h2>Notícias</h2>
+    <h2 data-i18n="newsTitle">Notícias</h2>
     <div class="segmented" id="news-mode">
-      <label><input type="radio" name="mode" value="local"><span>Local</span></label>
-      <label><input type="radio" name="mode" value="international"><span>Internacional</span></label>
+      <label><input type="radio" name="mode" value="local"><span data-i18n="modeLocal">Local</span></label>
+      <label><input type="radio" name="mode" value="international"><span data-i18n="modeInternational">Internacional</span></label>
     </div>
     <label class="field">
-      <span>Região</span>
+      <span data-i18n="regionLabel">Região</span>
       <select id="region"></select>
     </label>
     <label class="field">
-      <span>Busca personalizada (opcional)</span>
-      <input id="news-query" type="text" maxlength="120" placeholder="Ex.: inteligência artificial, futebol, economia">
+      <span data-i18n="queryLabel">Busca personalizada (opcional)</span>
+      <input id="news-query" type="text" maxlength="120" data-i18n-placeholder="queryPlaceholder" placeholder="Ex.: inteligência artificial, futebol, economia">
     </label>
-    <p class="hint">Local usa as manchetes principais da região escolhida. Internacional usa as principais notícias do mundo na língua da região. Se preencher a busca, ela substitui o modo.</p>
+    <p class="hint" data-i18n="newsHint">Local usa as manchetes principais da região escolhida. Internacional usa as principais notícias do mundo na língua da região. Se preencher a busca, ela substitui o modo.</p>
     <p class="hint" id="news-status">—</p>
   </section>
 
   <section class="card">
-    <h2>Visual</h2>
+    <h2 data-i18n="visualTitle">Visual</h2>
     <div class="themes" id="themes"></div>
     <div id="custom-colors" class="colors">
-      <label class="color-field"><span>Fundo</span><input type="color" id="c-bg"></label>
-      <label class="color-field"><span>Painel</span><input type="color" id="c-panel"></label>
-      <label class="color-field"><span>Destaque</span><input type="color" id="c-accent"></label>
-      <label class="color-field"><span>Destaque 2</span><input type="color" id="c-accent2"></label>
-      <label class="color-field"><span>Texto</span><input type="color" id="c-text"></label>
-      <label class="color-field"><span>Suave</span><input type="color" id="c-muted"></label>
+      <label class="color-field"><span data-i18n="colorBg">Fundo</span><input type="color" id="c-bg"></label>
+      <label class="color-field"><span data-i18n="colorPanel">Painel</span><input type="color" id="c-panel"></label>
+      <label class="color-field"><span data-i18n="colorAccent">Destaque</span><input type="color" id="c-accent"></label>
+      <label class="color-field"><span data-i18n="colorAccent2">Destaque 2</span><input type="color" id="c-accent2"></label>
+      <label class="color-field"><span data-i18n="colorText">Texto</span><input type="color" id="c-text"></label>
+      <label class="color-field"><span data-i18n="colorMuted">Suave</span><input type="color" id="c-muted"></label>
     </div>
     <label class="field">
-      <span>Velocidade do banner: <b id="speed-label">55</b> px/s</span>
+      <span><span data-i18n="speedLabel">Velocidade do banner</span>: <b id="speed-label">55</b> px/s</span>
       <input type="range" id="ticker-speed" min="15" max="200" step="5">
     </label>
-    <p class="hint">No iPhone, o botão ◐ troca de tema na hora. O tema escolhido fica salvo para todas as telas.</p>
+    <p class="hint" data-i18n="visualHint">No iPhone, o botão ◐ troca de tema na hora. O tema escolhido fica salvo para todas as telas.</p>
   </section>
 
   <div class="save-bar">
     <span id="save-msg" class="save-msg"></span>
-    <button id="save-btn" type="button" class="btn primary">Salvar configuração</button>
+    <button id="save-btn" type="button" class="btn primary" data-i18n="saveBtn">Salvar configuração</button>
   </div>
 </div>
 <script src="/js/config.js"></script>
