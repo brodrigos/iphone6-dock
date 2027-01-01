@@ -30,7 +30,7 @@
 
     <div class="top-right">
       <span class="conn" id="conn"><span class="dot"></span><span id="conn-label">…</span></span>
-      <button id="theme-btn" class="icon-btn" type="button" aria-label="Trocar tema">◐</button>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Theme">◐</button>
     </div>
   </header>
 
@@ -53,7 +53,7 @@
     </section>
 
     <section class="card card-mem">
-      <div class="card-head"><span class="label">MEMÓRIA</span><span class="sub" id="mem-sub">—</span></div>
+      <div class="card-head"><span class="label" id="mem-label">MEMÓRIA</span><span class="sub" id="mem-sub">—</span></div>
       <div class="big-row"><span class="big" id="mem-val">--</span><span class="unit">%</span></div>
       <svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline id="mem-spark" points=""></polyline></svg>
       <div class="bar-row">
@@ -63,7 +63,7 @@
     </section>
 
     <section class="card card-sys">
-      <div class="card-head"><span class="label">SISTEMA</span><span class="sub" id="uptime">—</span></div>
+      <div class="card-head"><span class="label" id="sys-label">SISTEMA</span><span class="sub" id="uptime">—</span></div>
       <div class="net-row">
         <div class="net"><span class="arrow down">▼</span><span class="net-val" id="net-down">0</span><span class="net-unit">MB/s</span></div>
         <div class="net"><span class="arrow up">▲</span><span class="net-val" id="net-up">0</span><span class="net-unit">MB/s</span></div>
@@ -77,7 +77,7 @@
   </main>
 
   <footer class="ticker">
-    <div class="ticker-label">NOTÍCIAS</div>
+    <div class="ticker-label" id="ticker-label">NOTÍCIAS</div>
     <div class="ticker-view">
       <div class="ticker-track" id="ticker-track"></div>
     </div>

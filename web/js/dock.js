@@ -11,10 +11,53 @@
   var tickerSig = '';
   var currentConfig = null;
   var newsItems = [];
+  var lang = 'pt';
+  var lastWeather = null;
+
+  var I18N = {
+    pt: {
+      locale: 'pt-BR', mem: 'MEMÓRIA', sys: 'SISTEMA', news: 'NOTÍCIAS', live: 'AO VIVO', off: 'OFF',
+      noGpu: 'sem GPU', weather: 'Clima', setupPc: 'Configure no PC',
+      emptyTicker: 'Sem notícias. Verifique a internet no PC e a configuração de notícias.'
+    },
+    en: {
+      locale: 'en-US', mem: 'MEMORY', sys: 'SYSTEM', news: 'NEWS', live: 'LIVE', off: 'OFF',
+      noGpu: 'no GPU', weather: 'Weather', setupPc: 'Set up on the PC',
+      emptyTicker: 'No news. Check the internet on the PC and the news settings.'
+    },
+    it: {
+      locale: 'it-IT', mem: 'MEMORIA', sys: 'SISTEMA', news: 'NOTIZIE', live: 'LIVE', off: 'OFF',
+      noGpu: 'senza GPU', weather: 'Meteo', setupPc: 'Configura sul PC',
+      emptyTicker: 'Nessuna notizia. Controlla internet sul PC e le impostazioni delle notizie.'
+    }
+  };
+  var dateFmt = null;
+  var connected = false;
 
   function $(id) { return document.getElementById(id); }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function t(key) {
+    var pack = I18N[lang] || I18N.pt;
+    return pack[key];
+  }
+
+  function setLanguage(code) {
+    if (!I18N[code]) code = 'pt';
+    if (code === lang && dateFmt) return;
+    lang = code;
+    setText('mem-label', t('mem'));
+    setText('sys-label', t('sys'));
+    setText('ticker-label', t('news'));
+    try {
+      dateFmt = new Intl.DateTimeFormat(t('locale'), { weekday: 'long', day: 'numeric', month: 'long' });
+    } catch (e) { dateFmt = null; }
+    setConn(connected);
+    tickerSig = '';
+    if (lastWeather) renderWeather(lastWeather);
+    if (currentConfig) buildTicker(newsItems, currentConfig.ticker_speed);
+  }
 
   // Theme ---------------------------------------------------------------
   function applyTheme(name) {
@@ -61,11 +104,6 @@
   });
 
   // Clock ---------------------------------------------------------------
-  var dateFmt = null;
-  try {
-    dateFmt = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  } catch (e) { dateFmt = null; }
-
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
   function tickClock() {
@@ -165,7 +203,7 @@
       }
     } else {
       setText('gpu-val', '--');
-      setText('gpu-name', 'sem GPU');
+      setText('gpu-name', t('noGpu'));
       setText('gpu-sub', 'VRAM —');
       $('gpu-bar').style.width = '0%';
       $('gpu-spark').setAttribute('points', '');
@@ -224,32 +262,39 @@
   }
 
   // Weather -------------------------------------------------------------
+  function localDesc(desc) {
+    if (!desc) return t('weather');
+    if (typeof desc === 'string') return desc;
+    return desc[lang] || desc.pt || desc.en || t('weather');
+  }
+
   function renderWeather(w) {
+    lastWeather = w;
     if (!w) {
       setText('w-emoji', '☁️');
       setText('w-temp', '--°');
-      setText('w-desc', 'Clima');
-      setText('w-city', 'Configure no PC');
+      setText('w-desc', t('weather'));
+      setText('w-city', t('setupPc'));
       return;
     }
     setText('w-emoji', w.emoji || '🌡️');
     var unit = w.units === 'imperial' ? '°F' : '°C';
     setText('w-temp', (w.temp === null || w.temp === undefined ? '--' : Math.round(w.temp)) + unit);
-    setText('w-desc', w.desc || 'Clima');
+    setText('w-desc', localDesc(w.desc));
     setText('w-city', w.city + (w.region ? ', ' + w.region : ''));
   }
 
   // Ticker --------------------------------------------------------------
   function buildTicker(items, speed) {
     var track = $('ticker-track');
-    var sig = (items || []).map(function (i) { return i.title; }).join('|') + '#' + speed;
+    var sig = (items || []).map(function (i) { return i.title; }).join('|') + '#' + speed + '#' + lang;
     if (sig === tickerSig) return;
     tickerSig = sig;
     track.innerHTML = '';
     if (!items || !items.length) {
       var empty = document.createElement('span');
       empty.className = 'ticker-empty';
-      empty.textContent = 'Sem notícias. Verifique a internet no PC e a configuração de notícias.';
+      empty.textContent = t('emptyTicker');
       track.appendChild(empty);
       track.style.webkitAnimation = 'none';
       track.style.animation = 'none';
@@ -291,6 +336,7 @@
       var cfg = state.config;
       currentConfig = cfg;
       applyTheme(cfg.theme);
+      setLanguage(cfg.language || 'pt');
       newsItems = (state.news && state.news.items) || [];
       buildTicker(newsItems, cfg.ticker_speed);
     }
@@ -300,9 +346,10 @@
 
   // WebSocket -----------------------------------------------------------
   function setConn(online) {
+    connected = online;
     var el = $('conn');
     el.className = 'conn ' + (online ? 'online' : 'offline');
-    setText('conn-label', online ? 'AO VIVO' : 'OFF');
+    setText('conn-label', online ? t('live') : t('off'));
   }
 
   function connect() {
