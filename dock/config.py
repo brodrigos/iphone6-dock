@@ -13,7 +13,7 @@ from . import APP_DIR
 
 DATA_DIR = Path(os.environ.get("DOCK_CONFIG_DIR", str(Path.home() / ".config" / "iphone6-dock")))
 
-THEMES = ("neon", "minimal", "amber", "ocean", "custom")
+THEMES = ("neon", "minimal", "amber", "ocean", "matrix", "sunset", "nord", "sakura", "crimson", "custom")
 
 DEFAULT_CONFIG = {
     "city": {

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var THEMES = ['neon', 'minimal', 'amber', 'ocean', 'custom'];
+  var THEMES = ['neon', 'minimal', 'amber', 'ocean', 'matrix', 'sunset', 'nord', 'sakura', 'crimson', 'custom'];
   var theme = 'neon';
   var offset = 0; // server clock minus phone clock, in ms
   var ws = null;

@@ -10,7 +10,7 @@ O **PC faz todo o processamento**. O iPhone só abre a página e desenha a tela.
 - Relógio e data sincronizados com o PC (o relógio anda no iPhone).
 - Clima por Open-Meteo (sem chave de API), cidade configurada pelo PC, com previsão do dia seguinte (mín/máx).
 - Notícias do Google News RSS: modo **Local** (manchetes da região) ou **Internacional** (mundo), com escolha de região e busca personalizada opcional.
-- 4 temas prontos (Neon, Minimal, Âmbar, Ocean) + tema personalizado com suas cores. O botão ◐ no iPhone troca o tema na hora.
+- 9 temas prontos (Neon, Minimal, Âmbar, Ocean, Matrix, Pôr do sol, Nord, Sakura, Carmesim) + tema personalizado com suas cores. O botão ◐ no iPhone troca o tema na hora.
 - Idioma do app: Português, English ou Italiano (dock, data, clima e página de configuração).
 - Layout para iPhone 6 deitado (667×375), compatível com Safari 12 (iOS 12).
 - Atualização automática a partir das releases do GitHub.
