@@ -1,0 +1,200 @@
+/* Widgets added on top of dock.css / dock-small.css. Safari 12 compatible. */
+
+/* Card widths */
+.card-cpu { -webkit-flex-grow: 1.18; flex-grow: 1.18; }
+.card-gpu { -webkit-flex-grow: 1.0; flex-grow: 1.0; }
+.card-mem { -webkit-flex-grow: 1.28; flex-grow: 1.28; }
+.card-sys { -webkit-flex-grow: 1.54; flex-grow: 1.54; }
+
+/* Donut gauge (CPU, GPU, memory) */
+.gauge-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-top: 4px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+.gauge-row.center { -webkit-justify-content: center; justify-content: center; }
+
+.donut { position: relative; width: 58px; height: 58px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.donut svg { display: block; width: 100%; height: 100%; }
+.donut circle { fill: none; stroke-width: 3.8; }
+.donut .donut-bg { stroke: var(--track); }
+.donut .donut-fg {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 0 100;
+  -webkit-transition: stroke-dasharray .5s linear;
+  transition: stroke-dasharray .5s linear;
+}
+.donut-center {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  line-height: 1;
+}
+.donut-center b {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.donut-center small {
+  font-size: 7px;
+  color: var(--muted);
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* CPU temperature color bar */
+.gauge-side { -webkit-flex: 1; flex: 1; min-width: 0; margin-left: 6px; }
+.temp-label {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.temp-bar {
+  position: relative;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: -webkit-linear-gradient(left, #22d3ee 0%, #22c55e 30%, #eab308 55%, #f97316 72%, #ef4444 85%, #ef4444 100%);
+  background: linear-gradient(90deg, #22d3ee 0%, #22c55e 30%, #eab308 55%, #f97316 72%, #ef4444 85%, #ef4444 100%);
+}
+.temp-bar i {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 0;
+  width: 3px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+}
+
+/* RAM slot drawing */
+.ram-slots {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-left: 6px;
+  height: 44px;
+}
+.ram-slot {
+  position: relative;
+  width: 13px;
+  height: 38px;
+  margin: 0 3px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border);
+}
+.ram-slot.used { background: rgba(0, 0, 0, 0.45); }
+.ram-stick {
+  position: absolute;
+  left: 1px; right: 1px; top: 2px; bottom: 2px;
+  border-radius: 2px;
+  background: -webkit-repeating-linear-gradient(180deg, var(--accent) 0px, var(--accent) 5px, var(--accent2) 5px, var(--accent2) 7px);
+  background: repeating-linear-gradient(180deg, var(--accent) 0px, var(--accent) 5px, var(--accent2) 5px, var(--accent2) 7px);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+/* Drives and network shares: color by usage */
+.disk .bar i.lv0 { background: #22c55e; }
+.disk .bar i.lv1 { background: #86efac; }
+.disk .bar i.lv2 { background: #eab308; }
+.disk .bar i.lv3 { background: #ef4444; }
+.disk-pct.lv0 { color: #22c55e; }
+.disk-pct.lv1 { color: #86efac; }
+.disk-pct.lv2 { color: #eab308; }
+.disk-pct.lv3 { color: #ef4444; }
+.disk-name { width: 46px; }
+.disk-size {
+  width: 24px;
+  margin-right: 4px;
+  text-align: right;
+  font-size: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.disk.net .disk-name { color: var(--accent2); }
+.disk.usb .disk-name { color: #fbbf24; }
+
+/* Weather: current + tomorrow */
+.weather {
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  padding: 4px 12px;
+}
+.w-now {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.w-tomorrow {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-top: 1px;
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.w-t-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+  margin-right: 5px;
+}
+.w-t-emoji { font-size: 12px; line-height: 1; margin-right: 4px; }
+.w-t-min, .w-t-max {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.w-t-sep { margin: 0 3px; color: var(--muted); }
+
+/* News font size from settings */
+.news-item { font-size: var(--news-fs, 12px); }
+.news-src { font-size: calc(var(--news-fs, 12px) - 2px); }
+
+/* Compact short landscape */
+html.short .gauge-row, html.short2 .gauge-row { margin-top: 2px; }
+html.short .donut, html.short2 .donut { width: 46px; height: 46px; }
+html.short .donut-center b, html.short2 .donut-center b { font-size: 14px; }
+html.short .ram-slots, html.short2 .ram-slots { height: 34px; margin-left: 4px; }
+html.short .ram-slot, html.short2 .ram-slot { width: 10px; height: 28px; margin: 0 2px; }
+html.short .temp-bar, html.short2 .temp-bar { height: 6px; margin-top: 3px; }
+html.short .disk, html.short2 .disk { margin-top: 2px; }
+html.short2 .disk { margin-top: 1px; }
+html.short .disk-size, html.short2 .disk-size { width: 21px; font-size: 7px; margin-right: 3px; }
+html.short .news-item { font-size: var(--news-fs, 11px); }
+html.short .news-src { font-size: calc(var(--news-fs, 11px) - 2px); }
+html.short2 .news-item { font-size: var(--news-fs, 10px); }
+html.short2 .news-src { font-size: calc(var(--news-fs, 10px) - 2px); }
+html.short .w-tomorrow, html.short2 .w-tomorrow { font-size: 9px; }
+html.short .w-t-emoji, html.short2 .w-t-emoji { font-size: 10px; }
