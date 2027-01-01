@@ -36,6 +36,13 @@
     return 3;
   }
 
+  function setCenterLevel(id, pct) {
+    var el = $(id);
+    if (!el) return;
+    var cls = 'donut-center lv' + level(pct);
+    if (el.className !== cls) el.className = cls;
+  }
+
   function fmtGb(gb) {
     if (gb === null || gb === undefined) return '—';
     return gb >= 10 ? Math.round(gb) + ' GB' : gb.toFixed(1) + ' GB';
@@ -59,10 +66,10 @@
   }
 
   function fmtRate(mbps) {
-    if (mbps >= 1) return mbps.toFixed(1);
+    if (mbps >= 1) return { v: mbps.toFixed(1), u: 'MB/s' };
     var kbps = mbps * 1000;
-    if (kbps >= 10) return Math.round(kbps) + 'K';
-    return kbps.toFixed(1) + 'K';
+    if (kbps >= 10) return { v: String(Math.round(kbps)), u: 'KB/s' };
+    return { v: kbps.toFixed(1), u: 'KB/s' };
   }
 
   function sparkPoints(values, maxY, height) {
@@ -156,6 +163,7 @@
     var cpuPct = Math.round(cpu.percent || 0);
     setText('cpu-val', cpuPct);
     setDonut('cpu-ring', cpuPct);
+    setCenterLevel('cpu-center', cpuPct);
     var bits = [];
     if (cpu.temp !== null && cpu.temp !== undefined) bits.push(Math.round(cpu.temp) + '°C');
     if (cpu.freq_mhz) bits.push((cpu.freq_mhz / 1000).toFixed(1) + ' GHz');
@@ -193,6 +201,7 @@
       var util = gpu.util === null || gpu.util === undefined ? null : Math.round(gpu.util);
       setText('gpu-val', util === null ? '--' : util);
       setDonut('gpu-ring', util || 0);
+      setCenterLevel('gpu-center', util || 0);
       setText('gpu-name', gpu.temp !== null && gpu.temp !== undefined ? Math.round(gpu.temp) + '°C' : 'NVIDIA');
       $('gpu-bar').style.width = clamp(gpu.mem_percent || 0, 0, 100) + '%';
       if (gpu.mem_used_mb !== null && gpu.mem_used_mb !== undefined && gpu.mem_total_mb) {
@@ -203,6 +212,7 @@
     } else {
       setText('gpu-val', '--');
       setDonut('gpu-ring', 0);
+      setCenterLevel('gpu-center', 0);
       setText('gpu-name', pack().noGpu);
       setText('gpu-sub', 'VRAM —');
       $('gpu-bar').style.width = '0%';
@@ -213,6 +223,7 @@
     var ramPct = Math.round(ram.percent || 0);
     setText('mem-sub', ramPct + '%');
     setDonut('mem-ring', ramPct);
+    setCenterLevel('mem-center', ramPct);
     var used = ram.used_gb;
     var total = ram.total_gb;
     if (used === null || used === undefined) {
@@ -226,8 +237,12 @@
 
     // Network + uptime + drives
     var net = m.net || {};
-    setText('net-down', fmtRate(net.down_mbps || 0));
-    setText('net-up', fmtRate(net.up_mbps || 0));
+    var rDown = fmtRate(net.down_mbps || 0);
+    var rUp = fmtRate(net.up_mbps || 0);
+    setText('net-down', rDown.v);
+    setText('net-down-unit', rDown.u);
+    setText('net-up', rUp.v);
+    setText('net-up-unit', rUp.u);
     var downH = h.down || [];
     var upH = h.up || [];
     var maxNet = 0.01;
