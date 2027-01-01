@@ -52,7 +52,7 @@ def _cpu_temp() -> float | None:
 def _rapl_source() -> tuple[str, str, str] | None:
     """Energy (uJ) and max-range files of the first CPU package (Intel RAPL)."""
     for folder in sorted(glob.glob("/sys/class/powercap/intel-rapl:*")):
-        if ":" in os.path.basename(folder):
+        if os.path.basename(folder).count(":") > 1:
             continue
         try:
             with open(os.path.join(folder, "name"), encoding="utf-8") as fh:
