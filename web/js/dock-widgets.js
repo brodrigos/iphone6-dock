@@ -55,6 +55,11 @@
     return gb.toFixed(1) + 'G';
   }
 
+  function fmtWatts(w) {
+    if (w === null || w === undefined) return '—';
+    return Math.round(w) + ' W';
+  }
+
   function fmtUptime(sec) {
     if (sec === null || sec === undefined) return '—';
     var d = Math.floor(sec / 86400);
@@ -170,6 +175,7 @@
     setText('cpu-sub', bits.join(' · ') || (cpu.cores || 0) + ' threads');
     var temp = cpu.temp === null || cpu.temp === undefined ? null : cpu.temp;
     setText('cpu-temp-label', 'TEMP ' + (temp === null ? '—' : Math.round(temp) + '°C'));
+    setText('cpu-power-label', 'PWR ' + fmtWatts(cpu.power));
     var mark = $('cpu-temp-mark');
     if (mark) {
       if (temp === null) {
@@ -204,6 +210,11 @@
       setCenterLevel('gpu-center', util || 0);
       setText('gpu-name', gpu.temp !== null && gpu.temp !== undefined ? Math.round(gpu.temp) + '°C' : 'NVIDIA');
       $('gpu-bar').style.width = clamp(gpu.mem_percent || 0, 0, 100) + '%';
+      var gpuPwr = 'PWR ' + fmtWatts(gpu.power);
+      if (gpu.power !== null && gpu.power !== undefined && gpu.power_limit) {
+        gpuPwr += ' / ' + Math.round(gpu.power_limit) + ' W';
+      }
+      setText('gpu-power', gpuPwr);
       if (gpu.mem_used_mb !== null && gpu.mem_used_mb !== undefined && gpu.mem_total_mb) {
         setText('gpu-sub', 'VRAM ' + (gpu.mem_used_mb / 1024).toFixed(1) + ' / ' + (gpu.mem_total_mb / 1024).toFixed(0) + ' GB');
       } else {
@@ -215,6 +226,7 @@
       setCenterLevel('gpu-center', 0);
       setText('gpu-name', pack().noGpu);
       setText('gpu-sub', 'VRAM —');
+      setText('gpu-power', 'PWR —');
       $('gpu-bar').style.width = '0%';
     }
 
