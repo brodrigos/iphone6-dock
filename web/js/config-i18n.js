@@ -29,6 +29,11 @@ window.CONFIG_I18N = {
       themeMinimal: 'Minimal', themeMinimalDesc: 'claro e limpo',
       themeAmber: 'Âmbar', themeAmberDesc: 'retrô, laranja',
       themeOcean: 'Ocean', themeOceanDesc: 'azul profundo, verde',
+      themeMatrix: 'Matrix', themeMatrixDesc: 'verde sobre preto',
+      themeSunset: 'Pôr do sol', themeSunsetDesc: 'roxo e laranja',
+      themeNord: 'Nord', themeNordDesc: 'azul acinzentado',
+      themeSakura: 'Sakura', themeSakuraDesc: 'claro, rosa',
+      themeCrimson: 'Carmesim', themeCrimsonDesc: 'vermelho e laranja',
       themeCustom: 'Personalizado', themeCustomDesc: 'suas cores'
     },
     en: {
@@ -61,6 +66,11 @@ window.CONFIG_I18N = {
       themeMinimal: 'Minimal', themeMinimalDesc: 'light and clean',
       themeAmber: 'Amber', themeAmberDesc: 'retro, orange',
       themeOcean: 'Ocean', themeOceanDesc: 'deep blue, green',
+      themeMatrix: 'Matrix', themeMatrixDesc: 'green on black',
+      themeSunset: 'Sunset', themeSunsetDesc: 'purple and orange',
+      themeNord: 'Nord', themeNordDesc: 'grey blue',
+      themeSakura: 'Sakura', themeSakuraDesc: 'light, pink',
+      themeCrimson: 'Crimson', themeCrimsonDesc: 'red and orange',
       themeCustom: 'Custom', themeCustomDesc: 'your colors'
     },
     it: {
@@ -93,6 +103,11 @@ window.CONFIG_I18N = {
       themeMinimal: 'Minimal', themeMinimalDesc: 'chiaro e pulito',
       themeAmber: 'Ambra', themeAmberDesc: 'retrò, arancione',
       themeOcean: 'Ocean', themeOceanDesc: 'blu profondo, verde',
+      themeMatrix: 'Matrix', themeMatrixDesc: 'verde su nero',
+      themeSunset: 'Tramonto', themeSunsetDesc: 'viola e arancione',
+      themeNord: 'Nord', themeNordDesc: 'blu grigio',
+      themeSakura: 'Sakura', themeSakuraDesc: 'chiaro, rosa',
+      themeCrimson: 'Cremisi', themeCrimsonDesc: 'rosso e arancione',
       themeCustom: 'Personalizzato', themeCustomDesc: 'i tuoi colori'
     }
   };
