@@ -27,6 +27,6 @@ echo "Servidor: systemctl --user status iphone6-dock"
 echo "Logs:     journalctl --user -u iphone6-dock -f"
 echo "Config:   http://127.0.0.1:$PORT/config"
 echo "No iPhone (mesmo Wi-Fi):"
-hostname -I | tr ' ' '\n' | grep -E '^[0-9]+\.' | grep -v '^127\.' | while read -r ip; do
+ip -4 -o addr show scope global 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | while read -r ip; do
   echo "  http://$ip:$PORT/"
 done
