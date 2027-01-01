@@ -62,6 +62,12 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config_mod.normalize({"news_font_size": 2})["news_font_size"], 9)
         self.assertEqual(config_mod.normalize({"news_font_size": 99})["news_font_size"], 24)
 
+    def test_card_font_scale(self):
+        self.assertEqual(config_mod.normalize({})["card_font_scale"], 100)
+        self.assertEqual(config_mod.normalize({"card_font_scale": 110})["card_font_scale"], 110)
+        self.assertEqual(config_mod.normalize({"card_font_scale": 10})["card_font_scale"], 70)
+        self.assertEqual(config_mod.normalize({"card_font_scale": 999})["card_font_scale"], 110)
+
     def test_store_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = config_mod.ConfigStore(Path(tmp))
